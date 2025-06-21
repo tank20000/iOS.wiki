@@ -12,7 +12,7 @@ HTTP 基本 / 摘要认证
 代理服务器认证
 触发条件：通过需要认证的代理服务器访问资源。
 挑战方法：NSURLAuthenticationMethodProxyBasic 或 NSURLAuthenticationMethodProxyDigest。
-
+参考：[https://developer.apple.com/documentation/foundation/nsurlprotectionspace-authentication-method-constants](https://developer.apple.com/documentation/foundation/nsurlprotectionspace-authentication-method-constants)
 
 二、核心处理机制：URLSessionDelegate
 通过实现 URLSessionDelegate 或 URLSessionTaskDelegate 的以下方法处理挑战：
@@ -108,6 +108,8 @@ private func handleHTTPBasicChallenge(_ challenge: URLAuthenticationChallenge,
     completionHandler(.useCredential, credential)
 }
 
+![strategy for responding to the HTTP Basic challenge.](https://docs-assets.developer.apple.com/published/a70a97e52f61df7e7837448151858330/media-2948287%402x.png)
+
 五、代理服务器认证处理
 private func handleProxyChallenge(_ challenge: URLAuthenticationChallenge, 
                                  completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
@@ -151,3 +153,6 @@ class AuthenticationManager: NSObject, URLSessionDelegate {
 使用方式：
 let config = URLSessionConfiguration.default
 let session = URLSession(configuration: config, delegate: AuthenticationManager.shared, delegateQueue: nil)
+
+参考文档：
+[https://developer.apple.com/documentation/foundation/handling-an-authentication-challenge](handling-an-authentication-challenge)
