@@ -3,16 +3,19 @@
 
 ## 一、认证挑战的类型与触发场景
 iOS 中的认证挑战主要分为以下几类：
-HTTPS 证书挑战
-触发条件：服务器证书校验失败（如证书过期、域名不匹配、自签名证书）。
-挑战方法：NSURLAuthenticationMethodServerTrust。
-HTTP 基本 / 摘要认证
-触发条件：服务器返回 401 Unauthorized 状态码，并包含 WWW-Authenticate 头。
-挑战方法：NSURLAuthenticationMethodHTTPBasic 或 NSURLAuthenticationMethodHTTPDigest。
-代理服务器认证
-触发条件：通过需要认证的代理服务器访问资源。
-挑战方法：NSURLAuthenticationMethodProxyBasic 或 NSURLAuthenticationMethodProxyDigest。
-参考：[https://developer.apple.com/documentation/foundation/nsurlprotectionspace-authentication-method-constants](https://developer.apple.com/documentation/foundation/nsurlprotectionspace-authentication-method-constants)
+* HTTPS 证书挑战 <br />
+ 触发条件：服务器证书校验失败（如证书过期、域名不匹配、自签名证书）。<br />
+ 挑战方法：NSURLAuthenticationMethodServerTrust。
+
+* HTTP 基本 / 摘要认证<br />
+ 触发条件：服务器返回 401 Unauthorized 状态码，并包含 WWW-Authenticate 头。<br />
+ 挑战方法：NSURLAuthenticationMethodHTTPBasic 或 NSURLAuthenticationMethodHTTPDigest。<br />
+
+* 代理服务器认证<br />
+ 触发条件：通过需要认证的代理服务器访问资源。<br />
+ 挑战方法：NSURLAuthenticationMethodProxyBasic 或 NSURLAuthenticationMethodProxyDigest。<br />
+
+参考文档：[https://developer.apple.com/documentation/foundation/nsurlprotectionspace-authentication-method-constants](https://developer.apple.com/documentation/foundation/nsurlprotectionspace-authentication-method-constants)
 
 二、核心处理机制：URLSessionDelegate
 通过实现 URLSessionDelegate 或 URLSessionTaskDelegate 的以下方法处理挑战：
@@ -156,3 +159,5 @@ let session = URLSession(configuration: config, delegate: AuthenticationManager.
 
 参考文档：
 [https://developer.apple.com/documentation/foundation/handling-an-authentication-challenge](handling-an-authentication-challenge)
+[performing-manual-server-trust-authentication](https://developer.apple.com/documentation/foundation/performing-manual-server-trust-authentication)
+[preventing-insecure-network-connections](https://developer.apple.com/documentation/Security/preventing-insecure-network-connections)
