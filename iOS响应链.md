@@ -14,5 +14,6 @@ UIKit根据事件的类型不同确定第一响应者
 * Remote-control events -------------  The object that you (or UIKit) designate.
 * Editing menu messages -------------  The object that you (or UIKit) designate.
 # 五、确定包含Touch事件的响应者
-UIView的hitTest方法[hitTest(_:with:)](https://developer.apple.com/documentation/uikit/uiview/hittest(_:with:))遍历view的层级，寻找包含Touch的最深层的子view，作为第一响应者
+UIView的hitTest方法[hitTest(_:with:)](https://developer.apple.com/documentation/uikit/uiview/hittest(_:with:))遍历view的层级，寻找包含Touch的最深层的子view，作为第一响应者。hitTest方法遍历view的层级，每次调用[point(inside:with:)](https://developer.apple.com/documentation/uikit/uiview/point(inside:with:))方法，如果方法返回true，继续查找直到找到最前面包含点击点的子view。
+
 
